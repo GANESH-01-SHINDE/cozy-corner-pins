@@ -140,7 +140,7 @@ ul.check li::before { content: ""; position: absolute; left: 4px; top: 11px;
   .card:hover img { transform: none; }
 }
 @media (max-width: 720px) {
-  .card.feat { grid-column: auto; display: flex; padding: 11px 11px 14px; }
+  .card.feat { grid-column: 1 / -1; display: flex; padding: 11px 11px 14px; }
   .card.feat .shot { margin-bottom: 12px; }
   .card.feat .shot img { aspect-ratio: 4/3; height: auto; }
   .card.feat .cardtext { padding: 0; }
@@ -155,10 +155,19 @@ footer.site { border-top: 1px solid var(--rule); padding: 22px 0 40px; font-size
   color: var(--muted); }
 footer.site p { margin: 0 0 6px; }
 @media (max-width: 720px) {
+  body { font-size: 16px; line-height: 1.58; }
   .wrap { padding: 0 17px; }
   main { padding: 26px 0 54px; }
   h1 { line-height: 1.14; }
-  .lede { font-size: 17px; }
+  .lede { font-size: 16.5px; }
+  /* Two cards side by side on a phone, not one per row: the related list at
+     the foot of an article was stacking into a train. */
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card { padding: 8px 8px 11px; }
+  .card .kick { font-size: 8.5px; letter-spacing: 1.2px; margin-bottom: 5px; }
+  .card h3 { font-size: 15.5px; line-height: 1.26; }
+  .card .prod { font-size: 11.5px; margin-bottom: 8px; }
+  .card .more { font-size: 9px; letter-spacing: 1.1px; }
   .glance dl { grid-template-columns: 1fr; gap: 1px; }
   .glance dt { margin-top: 8px; }
   .glance dd { margin-bottom: 4px; }
@@ -168,7 +177,7 @@ footer.site p { margin: 0 0 6px; }
   .footer.site { padding-bottom: 30px; }
 }
 @media (max-width: 420px) {
-  h1 { font-size: 27px; }
+  h1 { font-size: 26px; }
   .mast .wrap { padding-top: 18px; padding-bottom: 14px; gap: 10px; }
   .hright { gap: 10px; }
   .brand { font-size: 17px; }
