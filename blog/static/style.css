@@ -2,6 +2,23 @@
 :root {
   --paper: #F3EDE3; --ink: #1F1A16; --clay: #AA4E28;
   --muted: #6B5B4C; --rule: #D4C7B2;
+  --plate: #E7DCCB; --well: #EFE6D7;
+}
+/* Dark is a choice, not an inversion: warm near-black paper, bone ink, and the
+   clay accent lifted a step so links keep their contrast. */
+[data-theme="dark"] {
+  --paper: #171310; --ink: #F3EAE0; --clay: #D0714A;
+  --muted: #A9998A; --rule: #382E26;
+  --plate: #241D18; --well: #211B16;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #171310; --ink: #F3EAE0; --clay: #D0714A;
+    --muted: #A9998A; --rule: #382E26;
+    --plate: #241D18; --well: #211B16;
+    color-scheme: dark;
+  }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -16,6 +33,12 @@ a:hover { color: var(--clay); }
 header.mast { border-bottom: 1px solid var(--rule); }
 .mast .wrap { display: flex; align-items: baseline; justify-content: space-between;
   gap: 18px; padding-top: 26px; padding-bottom: 18px; flex-wrap: wrap; }
+.hright { display: flex; align-items: center; gap: 18px; }
+.themebtn { font: 10px/1 "Gill Sans", "Gill Sans MT", sans-serif;
+  letter-spacing: 1.5px; text-transform: uppercase; background: none;
+  border: 1px solid var(--rule); color: var(--muted); padding: 7px 11px;
+  border-radius: 999px; cursor: pointer; }
+.themebtn:hover { color: var(--ink); border-color: var(--ink); }
 .brand { font: 600 19px/1.1 Didot, "Bodoni 72", Baskerville, serif; letter-spacing: .3px;
   text-decoration: none; }
 .brand span { color: var(--clay); }
@@ -32,7 +55,7 @@ h2 { font: 400 25px/1.2 Didot, "Bodoni 72", Baskerville, serif; margin: 34px 0 1
 .lede { font-size: 19px; line-height: 1.55; }
 .hero { margin: 24px 0 10px; }
 .hero img { width: 100%; height: auto; display: block;
-  background: #E7DCCB; }
+  background: var(--plate); }
 .hero figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; }
 .glance { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule);
   padding: 14px 0 4px; margin: 26px 0; font-size: 15px; }
@@ -45,13 +68,15 @@ ul.check li { padding: 0 0 10px 26px; position: relative; }
 ul.check li::before { content: ""; position: absolute; left: 4px; top: 11px;
   width: 7px; height: 7px; border: 1px solid var(--clay); }
 .buy { margin: 30px 0 24px; padding: 18px 20px; border: 1px solid var(--rule);
-  background: #EFE6D7; }
+  background: var(--well); }
 .buy p { margin: 0 0 8px; font-size: 15px; }
 .buy .small { font-size: 12px; color: var(--muted); margin: 0; }
 .buy a.go { font-weight: 600; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 26px 22px; margin: 22px 0 0; }
 .card { border-top: 2px solid var(--ink); padding-top: 12px; }
+.card img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover;
+  display: block; margin-bottom: 10px; background: var(--plate); }
 .card .kick { font: 10px/1 "Gill Sans", "Gill Sans MT", sans-serif; letter-spacing: 1.6px;
   text-transform: uppercase; color: var(--clay); }
 .card h3 { font: 400 20px/1.28 Didot, "Bodoni 72", Baskerville, serif; margin: 8px 0 6px; }

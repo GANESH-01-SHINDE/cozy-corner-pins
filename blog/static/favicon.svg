@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="12" fill="#1F1A16"/>
+<text x="32" y="41" font-family="Didot, Georgia, serif" font-size="27"
+      fill="#F3EDE3" text-anchor="middle">CC</text>
+<rect x="15" y="48" width="34" height="3" fill="#AA4E28"/>
+</svg>
