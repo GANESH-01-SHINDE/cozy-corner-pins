@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ganesh-01-shinde.github.io/cozy-corner-pins/blog/sitemap.xml
