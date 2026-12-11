@@ -25,7 +25,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font: 17px/1.62 "Helvetica Neue", Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
 }
 a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--clay); }
@@ -46,7 +46,7 @@ nav.r { display: flex; gap: 16px; font: 11px/1 "Gill Sans", "Gill Sans MT", sans
   letter-spacing: 1.6px; text-transform: uppercase; }
 nav.r a { text-decoration: none; color: var(--muted); }
 main { padding: 34px 0 60px; }
-h1 { font: 400 40px/1.12 Didot, "Bodoni 72", Baskerville, serif;
+h1 { font: 400 clamp(29px, 5.4vw, 40px)/1.12 Didot, "Bodoni 72", Baskerville, serif;
   letter-spacing: -.2px; margin: 0 0 14px; }
 h2 { font: 400 25px/1.2 Didot, "Bodoni 72", Baskerville, serif; margin: 34px 0 10px; }
 .kicker { font: 12px/1 "Gill Sans", "Gill Sans MT", sans-serif; letter-spacing: 2.4px;
@@ -154,8 +154,24 @@ ul.check li::before { content: ""; position: absolute; left: 4px; top: 11px;
 footer.site { border-top: 1px solid var(--rule); padding: 22px 0 40px; font-size: 13px;
   color: var(--muted); }
 footer.site p { margin: 0 0 6px; }
-@media (max-width: 560px) {
-  h1 { font-size: 31px; }
+@media (max-width: 720px) {
+  .wrap { padding: 0 17px; }
+  main { padding: 26px 0 54px; }
+  h1 { line-height: 1.14; }
   .lede { font-size: 17px; }
-  .glance dl { grid-template-columns: 110px 1fr; }
+  .glance dl { grid-template-columns: 1fr; gap: 1px; }
+  .glance dt { margin-top: 8px; }
+  .glance dd { margin-bottom: 4px; }
+  .rooms li { padding: 12px 0; }
+  .heroWrap { margin: 20px 0 10px; }
+  .buy { padding: 15px 16px; }
+  .footer.site { padding-bottom: 30px; }
+}
+@media (max-width: 420px) {
+  h1 { font-size: 27px; }
+  .mast .wrap { padding-top: 18px; padding-bottom: 14px; gap: 10px; }
+  .hright { gap: 10px; }
+  .brand { font-size: 17px; }
+  nav.r { gap: 9px; font-size: 9.6px; letter-spacing: 1.2px; }
+  .themebtn { padding: 6px 9px; font-size: 9px; }
 }
